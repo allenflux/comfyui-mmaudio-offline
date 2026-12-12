@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-mmaudio-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-MMAudio with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.0.4"
+version = "1.0.5"
 license = { file = "LICENSE" }
 dependencies = []
 
