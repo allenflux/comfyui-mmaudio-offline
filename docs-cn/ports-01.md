@@ -1,4 +1,4 @@
-# ComfyUI-MMAudio · 接线图册
+# MMAudio · 接线图册
 
 [返回节点索引](../readme.md#catalog)
 
@@ -15,17 +15,7 @@
 
 工作流标识 `MMAudioFeatureUtilsLoader`　·　菜单 `MMAudio`
 
-```mermaid
-flowchart LR
-    N["MMAudio FeatureUtilsLoader"]
-    A["clip_model · COMBO<br/>synchformer_model · COMBO<br/>vae_model · COMBO"] -->|必填| N
-    B["bigvgan_vocoder_model · VOCODER_MODEL<br/>mode · COMBO<br/>precision · COMBO"] -->|可选| N
-    N -->|输出| Z["mmaudio_featureutils · MMAUDIO_FEATUREUTILS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MMAudio FeatureUtilsLoader · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +33,7 @@ flowchart LR
 
 工作流标识 `MMAudioModelLoader`　·　菜单 `MMAudio`
 
-```mermaid
-flowchart LR
-    N["MMAudio ModelLoader"]
-    A["base_precision · COMBO<br/>mmaudio_model · COMBO"] -->|必填| N
-    N -->|输出| Z["mmaudio_model · MMAUDIO_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MMAudio ModelLoader · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,17 +47,7 @@ flowchart LR
 
 工作流标识 `MMAudioSampler`　·　菜单 `MMAudio`
 
-```mermaid
-flowchart LR
-    N["MMAudio Sampler"]
-    A["cfg · FLOAT<br/>duration · FLOAT<br/>feature_utils · MMAUDIO_FEATUREUTILS<br/>force_offload · BOOLEAN<br/>另有 6 项"] -->|必填| N
-    B["images · IMAGE"] -->|可选| N
-    N -->|输出| Z["audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MMAudio Sampler · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,15 +70,7 @@ flowchart LR
 
 工作流标识 `MMAudioVoCoderLoader`　·　菜单 `MMAudio`
 
-```mermaid
-flowchart LR
-    N["MMAudio VoCoderLoader"]
-    A["vocoder_model · COMBO"] -->|必填| N
-    N -->|输出| Z["mmaudio_vocoder · VOCODER_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MMAudio VoCoderLoader · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
