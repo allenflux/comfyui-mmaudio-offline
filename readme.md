@@ -1,47 +1,71 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="MMAudio · 根据画面事件和文字描述生成同步音效"></h1>
+# MMAudio
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 MMAudio 根据提示词生成音效，也可以输入视频帧，让声音跟随画面事件。采样时指定时长，输出音频供后续混音或封装。
+## 简介
 
-## 使用示例
+用 MMAudio 根据提示词生成音效，也可以输入视频帧，让声音跟随画面事件。
 
-![输入视频帧序列 → 描述画面中的声音 → 设定音效时长并采样 → 取出音轨用于混音](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持纯文本音效生成和视频画面引导
+- 可分别设置音效时长、负向提示词和采样步数
+- 音频输出可直接接入后续混音节点
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [MMAudio FeatureUtilsLoader](docs-cn/ports-01.md#node-1) · `mode`  
+  `16k` · `44k`
+- [MMAudio FeatureUtilsLoader](docs-cn/ports-01.md#node-1) · `precision`  
+  `fp16` · `fp32` · `bf16`
+- [MMAudio ModelLoader](docs-cn/ports-01.md#node-2) · `base_precision`  
+  `fp16` · `fp32` · `bf16`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>按画面节奏生成音效</summary>
+
+相关节点　[MMAudio FeatureUtilsLoader](docs-cn/ports-01.md#node-1) · [MMAudio ModelLoader](docs-cn/ports-01.md#node-2) · [MMAudio Sampler](docs-cn/ports-01.md#node-3)
+
+![按画面节奏生成音效](docs-cn/art/workflow.svg)
+
+![MMAudio FeatureUtilsLoader 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [MMAudio FeatureUtilsLoader](docs-cn/ports-01.md#node-1)。
+
+用提示词描述环境声或动作音效，并接入视频帧作为时间参考。按片段长度设置采样时长，生成的音轨可以送去混音或与视频一起封装。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.9**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-mmaudio-offline@1.0.9 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **MMAudio FeatureUtilsLoader**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `MMAudio Sampler`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [MMAudio FeatureUtilsLoader](docs-cn/ports-01.md#node-1) | `MMAudioFeatureUtilsLoader` | 3 / 3 | `MMAUDIO_FEATUREUTILS` |
-| [MMAudio ModelLoader](docs-cn/ports-01.md#node-2) | `MMAudioModelLoader` | 2 / 0 | `MMAUDIO_MODEL` |
-| [MMAudio Sampler](docs-cn/ports-01.md#node-3) | `MMAudioSampler` | 10 / 1 | `AUDIO` |
-| [MMAudio VoCoderLoader](docs-cn/ports-01.md#node-4) | `MMAudioVoCoderLoader` | 1 / 0 | `VOCODER_MODEL` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
